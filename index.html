@@ -54,5 +54,3 @@ render()};
 function alertNote(){note(t('need'));$('note')?.scrollIntoView()}
 document.onchange=e=>{const x=e.target,d=x.dataset;if(x.id=='lang'){L=+x.value;render()}else if(d.sel){x.checked?sel.add(d.sel):sel.delete(d.sel)}else if(d.s||d.no){const o=D.orders.find(o=>o.id==(d.s||d.no));if(d.s)put('orders',{...o,s:+x.value});else{const no=x.value.trim().toUpperCase();okNo(no)?put('orders',{...o,no}):note('เลขพัสดุไม่ถูกรูปแบบ')}}};
 render();
-(async()=>{db=window.claude?await claude.use('db'):null;if(!db){local();return render()}for(const c in D)db.collection(c).onSnapshot(s=>{D[c]=s.docs.map(d=>({...d.data()}));render()},()=>{})})();
-</script></body></html>
