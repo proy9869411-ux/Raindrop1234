@@ -54,20 +54,5 @@ render()};
 function alertNote(){note(t('need'));$('note')?.scrollIntoView()}
 document.onchange=e=>{const x=e.target,d=x.dataset;if(x.id=='lang'){L=+x.value;render()}else if(d.sel){x.checked?sel.add(d.sel):sel.delete(d.sel)}else if(d.s||d.no){const o=D.orders.find(o=>o.id==(d.s||d.no));if(d.s)put('orders',{...o,s:+x.value});else{const no=x.value.trim().toUpperCase();okNo(no)?put('orders',{...o,no}):note('เลขพัสดุไม่ถูกรูปแบบ')}}};
 render();
-</script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
-<script>
-const firebaseConfig = {
-  apiKey: "AIzaSyDNIMXWgTKYLttCinBgD4C4XdzLAwDf2eo",
-  authDomain: "raindrop-1e019.firebaseapp.com",
-  projectId: "raindrop-1e019",
-  storageBucket: "raindrop-1e019.firebasestorage.app",
-  messagingSenderId: "131856832495",
-  appId: "1:131856832495:web:fae39c8dc26708cc31481a",
-  measurementId: "G-V2YMHP4QB9"
-};
-firebase.initializeApp(firebaseConfig);
-db = firebase.firestore();
-for(const c in D)db.collection(c).onSnapshot(s=>{D[c]=s.docs.map(d=>({...d.data()}));render()},e=>{console.error(e);note(t('fail'))});
+(async()=>{db=window.claude?await claude.use('db'):null;if(!db){local();return render()}for(const c in D)db.collection(c).onSnapshot(s=>{D[c]=s.docs.map(d=>({...d.data()}));render()},()=>{})})();
 </script></body></html>
